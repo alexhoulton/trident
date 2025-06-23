@@ -13,7 +13,7 @@ import (
 	"github.com/netapp/trident/pkg/collection"
 	"github.com/netapp/trident/pkg/yaml"
 	v1 "k8s.io/api/core/v1"
-	"sigs.k8s.io/yaml"
+        pyaml "sigs.k8s.io/yaml"
 )
 
 const (
@@ -523,7 +523,7 @@ func GetCSIDeploymentYAML(args *DeploymentYAMLArguments) string {
 	deploymentYAML = yaml.ReplaceMultilineTag(deploymentYAML, "OWNER_REF", constructOwnerRef(args.ControllingCRDetails))
 	deploymentYAML = yaml.ReplaceMultilineTag(deploymentYAML, "NODE_SELECTOR", constructNodeSelector(args.NodeSelector))
 	deploymentYAML = yaml.ReplaceMultilineTag(deploymentYAML, "NODE_TOLERATIONS", constructTolerations(args.Tolerations))
-        deploymentYAML = yaml.ReplaceMultilineYAMLTag(deploymentYAML, "RESOURCES", constructResources(args.Resources))
+        deploymentYAML = yaml.ReplaceMultilineTag(deploymentYAML, "RESOURCES", constructResources(args.Resources))
 	deploymentYAML = strings.ReplaceAll(deploymentYAML, "{ENABLE_FORCE_DETACH}", strconv.FormatBool(args.EnableForceDetach))
 	deploymentYAML = strings.ReplaceAll(deploymentYAML, "{ENABLE_ACP}", enableACP)
 	deploymentYAML = strings.ReplaceAll(deploymentYAML, "{K8S_API_CLIENT_TRIDENT_THROTTLE}", K8sAPITridentThrottle)
@@ -934,7 +934,7 @@ func GetCSIDaemonSetYAMLLinux(args *DaemonsetYAMLArguments) string {
 	daemonSetYAML = yaml.ReplaceMultilineTag(daemonSetYAML, "NODE_TOLERATIONS", constructTolerations(tolerations))
 	daemonSetYAML = yaml.ReplaceMultilineTag(daemonSetYAML, "LABELS", constructLabels(args.Labels))
 	daemonSetYAML = yaml.ReplaceMultilineTag(daemonSetYAML, "OWNER_REF", constructOwnerRef(args.ControllingCRDetails))
-        daemonSetYAML = yaml.ReplaceMultilineYAMLTag(daemonSetYAML, "RESOURCES", constructResources(args.Resources))
+        daemonSetYAML = yaml.ReplaceMultilineTag(daemonSetYAML, "RESOURCES", constructResources(args.Resources))
 
 	// Log before secrets are inserted into YAML.
 	Log().WithField("yaml", daemonSetYAML).Trace("CSI Daemonset Linux YAML.")
@@ -2711,7 +2711,7 @@ func constructResources(res *v1.ResourceRequirements) string {
 	}{
 		Resources: res,
 	}
-	bytes, _ := yaml.Marshal(r)
+	bytes, _ := pyaml.Marshal(r)
 	return string(bytes)
 }
 
