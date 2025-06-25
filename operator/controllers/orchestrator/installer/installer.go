@@ -1928,6 +1928,7 @@ func (i *Installer) createTridentVersionPod(
 		ImagePullPolicy:       imagePullPolicy,
 		ServiceAccountName:    serviceAccountName,
 		Tolerations:           tolerations,
+		Resources:             deploymentResources,
 	}
 	newTridentVersionPodYAML := k8sclient.GetTridentVersionPodYAML(versionPodArgs)
 

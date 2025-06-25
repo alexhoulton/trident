@@ -205,12 +205,13 @@ type DaemonsetYAMLArguments struct {
 }
 
 type TridentVersionPodYAMLArguments struct {
-	TridentVersionPodName string              `json:"tridentVersionPodName"`
-	TridentImage          string              `json:"tridentImage"`
-	ImagePullSecrets      []string            `json:"imagePullSecrets"`
-	Labels                map[string]string   `json:"labels"`
-	ControllingCRDetails  map[string]string   `json:"controllingCRDetails"`
-	Tolerations           []map[string]string `json:"tolerations"`
-	ServiceAccountName    string              `json:"serviceAccountName"`
-	ImagePullPolicy       string              `json:"imagePullPolicy"`
+	TridentVersionPodName string                   `json:"tridentVersionPodName"`
+	TridentImage          string                   `json:"tridentImage"`
+	ImagePullSecrets      []string                 `json:"imagePullSecrets"`
+	Labels                map[string]string        `json:"labels"`
+	ControllingCRDetails  map[string]string        `json:"controllingCRDetails"`
+	Tolerations           []map[string]string      `json:"tolerations"`
+	ServiceAccountName    string                   `json:"serviceAccountName"`
+	ImagePullPolicy       string                   `json:"imagePullPolicy"`
+        Resources             *v1.ResourceRequirements `json:"resources"`
 }

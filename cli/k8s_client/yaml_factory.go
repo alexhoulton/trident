@@ -1463,6 +1463,7 @@ func GetTridentVersionPodYAML(args *TridentVersionPodYAMLArguments) string {
 	versionPodYAML = yaml.ReplaceMultilineTag(versionPodYAML, "LABELS", constructLabels(args.Labels))
 	versionPodYAML = yaml.ReplaceMultilineTag(versionPodYAML, "OWNER_REF", constructOwnerRef(args.ControllingCRDetails))
 	versionPodYAML = yaml.ReplaceMultilineTag(versionPodYAML, "NODE_TOLERATIONS", constructTolerations(args.Tolerations))
+	versionPodYAML = yaml.ReplaceMultilineTag(versionPodYAML, "RESOURCES", constructResources(args.Resources))
 
 	// Log before secrets are inserted into YAML.
 	Log().WithField("yaml", versionPodYAML).Trace("Trident Version Pod YAML.")
@@ -1489,6 +1490,7 @@ spec:
     image: {TRIDENT_IMAGE}
     command: ["tridentctl"]
     args: ["pause"]
+    {RESOURCES}
     securityContext:
       capabilities:
         drop:
