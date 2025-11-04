@@ -301,12 +301,12 @@ const (
 
 	// KubernetesCSISidecarRegistry is where the CSI sidecar images are hosted
 	KubernetesCSISidecarRegistry          = "registry.k8s.io/sig-storage"
-	CSISidecarProvisionerImageTag         = "csi-provisioner:v5.3.0"
-	CSISidecarAttacherImageTag            = "csi-attacher:v4.10.0"
-	CSISidecarResizerImageTag             = "csi-resizer:v1.14.0"
-	CSISidecarSnapshotterImageTag         = "csi-snapshotter:v8.3.0"
-	CSISidecarNodeDriverRegistrarImageTag = "csi-node-driver-registrar:v2.15.0"
-	CSISidecarLivenessProbeImageTag       = "livenessprobe:v2.15.0"
+	CSISidecarProvisionerImageTag         = "csi-provisioner:v5.3.0@sha256:bb057f866177d5f4139a1527e594499cbe0feeb67b63aaca8679dfdf0a6016f9"
+	CSISidecarAttacherImageTag            = "csi-attacher:v4.10.0@sha256:be59d0556508d3dd419cc34c53062f170a28902ef36e832b947c7796458a083d"
+	CSISidecarResizerImageTag             = "csi-resizer:v1.14.0@sha256:5e7cbb63fd497fa913caa21fee1a69f727c220c6fa83c5f8bb0995e2ad73a474"
+	CSISidecarSnapshotterImageTag         = "csi-snapshotter:v8.3.0@sha256:bc7be893ecc3ad524194aa6573b2f5c06cd469bdf21a500ab6c99c2ba1c4d64d"
+	CSISidecarNodeDriverRegistrarImageTag = "csi-node-driver-registrar:v2.15.0@sha256:11f199f6bec47403b03cb49c79a41f445884b213b382582a60710b8c6fdc316a"
+	CSISidecarLivenessProbeImageTag       = "livenessprobe:v2.15.0@sha256:2c5f9dc4ea5ac5509d93c664ae7982d4ecdec40ca7b0638c24e5b16243b8360f"
 
 	DefaultK8sAPIQPS   = 100.0
 	DefaultK8sAPIBurst = 200
